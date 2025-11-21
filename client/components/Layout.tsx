@@ -1,105 +1,229 @@
+import { Mail, MapPin, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, ChevronDown } from "lucide-react";
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
 export default function Layout({ children }: LayoutProps) {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Show navbar when scrolling up or at top
+      if (currentScrollY < lastScrollY || currentScrollY < 10) {
+        setIsScrolled(false);
+      }
+      // Hide navbar when scrolling down
+      else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setIsScrolled(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   return (
     <div className="min-h-screen bg-white font-['Roboto']">
-      {/* Top Bar */}
-      <div className="bg-theatre-red text-white py-4 px-4 overflow-hidden">
-        <div className="container mx-auto">
-          <p className="text-base md:text-lg lg:text-xl font-semibold text-center whitespace-nowrap">
-            Hurry Up: Use Coupon 'THRILLS100' to get 250 off from Nov 1st to Nov
-            15th
-          </p>
-        </div>
-      </div>
+      {/* Header - Pink Top Bar and White Middle Section */}
+      <header
+        className={`bg-white sticky top-0 z-50 shadow-md transition-transform duration-300 ease-in-out ${
+          isScrolled ? "-translate-y-full" : "translate-y-0"
+        }`}
+      >
+        {/* Top Pink Bar - Contact Info & Social Media - Starts from 281px with rounded left corners */}
+        <div className="relative">
+          {/* Logo positioned before pink area (before 281px) */}
+          <Link
+            to="/"
+            className="absolute left-[80px] top-[0] z-10 flex items-center"
+            style={{
+              width: "90px",
+              height: "110px",
+            }}
+          >
+            <img
+              src="/asset 3.png"
+              alt="The Theatre Thrills"
+              className="w-full h-full object-contain"
+              style={{
+                width: "110.5px",
+                height: "141.3px",
+              }}
+              onError={(e) => {
+                e.currentTarget.src =
+                  "https://api.builder.io/api/v1/image/assets/TEMP/c0374bf529ec750f67eadcf9ceccfe46d6bcd894?width=221";
+              }}
+            />
+          </Link>
 
-      {/* Header */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="bg-theatre-pink text-white py-3 px-4">
-          <div className="container mx-auto flex flex-wrap items-center justify-center md:justify-between gap-3 md:gap-4 text-xs md:text-sm">
-            <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4 flex-shrink-0" />
-              <span className="font-bold">info@thetheatrethrills.in</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="w-4 h-4 flex-shrink-0" />
-              <span className="font-bold">+91 8363802949</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 flex-shrink-0" />
-              <span className="font-bold">Hyderabad, India</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold">@thetheatrethrills</span>
+          {/* Pink Bar - Starts from 281px with rounded left corners */}
+          <div
+            className="bg-theatre-pink text-white py-2 md:py-3 relative"
+            style={{
+              marginLeft: "281px",
+              borderTopLeftRadius: "29px",
+              borderBottomLeftRadius: "29px",
+            }}
+          >
+            <div className="container mx-auto px-4">
+              <div className="flex flex-wrap items-center justify-center gap-12 text-xs md:text-sm">
+                {/* Mail */}
+                <div className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 flex-shrink-0" />
+                  <span className="font-bold whitespace-nowrap">
+                    info@thetheatrethrills.in
+                  </span>
+                </div>
+
+                {/* Phone */}
+                <div className="flex items-center gap-2">
+                  <Phone className="w-4 h-4 flex-shrink-0" />
+                  <span className="font-bold whitespace-nowrap">
+                    +91 8363802949
+                  </span>
+                </div>
+
+                {/* Location */}
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 flex-shrink-0" />
+                  <span className="font-bold whitespace-nowrap">
+                    Hyderabad, India
+                  </span>
+                </div>
+
+                {/* Vertical Separator Line */}
+                <div className="h-4 md:h-5 w-px bg-white/50"></div>
+
+                {/* Social Media Handle */}
+                <span className="font-bold whitespace-nowrap">
+                  @thetheatrethrills
+                </span>
+
+                {/* Social Media Icons */}
+                <div className="flex items-center gap-5">
+                  <a
+                    href="https://instagram.com/thetheatrethrills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    aria-label="Instagram"
+                  >
+                    <img
+                      src="/asset 0.png"
+                      alt="Instagram"
+                      className="w-5 h-5 md:w-6 md:h-6 object-contain"
+                    />
+                  </a>
+                  <a
+                    href="https://facebook.com/thetheatrethrills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    aria-label="Facebook"
+                  >
+                    <img
+                      src="/asset 1.png"
+                      alt="Facebook"
+                      className="w-5 h-5 md:w-6 md:h-6 object-contain"
+                    />
+                  </a>
+                  <a
+                    href="https://youtube.com/@thetheatrethrills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    aria-label="YouTube"
+                  >
+                    <img
+                      src="/asset 2.png"
+                      alt="YouTube"
+                      className="w-5 h-5 md:w-6 md:h-6 object-contain"
+                    />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div className="container mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2">
-            <img
-              src="https://api.builder.io/api/v1/image/assets/TEMP/c0374bf529ec750f67eadcf9ceccfe46d6bcd894?width=221"
-              alt="The Theatre Thrills"
-              className="h-14 md:h-16 lg:h-20 w-auto"
-            />
-          </Link>
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-base lg:text-lg xl:text-xl">
-            <Link
-              to="/"
-              className="text-theatre-pink font-bold hover:text-theatre-blue transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              to="/about"
-              className="text-black font-medium hover:text-theatre-pink transition-colors"
-            >
-              About Us
-            </Link>
-            <Link
-              to="/addons"
-              className="text-black font-medium hover:text-theatre-pink transition-colors"
-            >
-              Add-Ons
-            </Link>
-            <Link
-              to="/bookings"
-              className="text-black font-medium hover:text-theatre-pink transition-colors"
-            >
-              My Bookings
-            </Link>
-            <Link
-              to="/gallery"
-              className="text-black font-medium hover:text-theatre-pink transition-colors"
-            >
-              Gallery
-            </Link>
-            <Link
-              to="/contact"
-              className="text-black font-medium hover:text-theatre-pink transition-colors"
-            >
-              Contact Us
-            </Link>
-            <Link
-              to="/refund"
-              className="text-black font-medium hover:text-theatre-pink transition-colors"
-            >
-              Refund Policy
-            </Link>
-            <Link
-              to="/blogs"
-              className="text-black font-medium hover:text-theatre-pink transition-colors"
-            >
-              Blogs
-            </Link>
-          </nav>
-          <button className="bg-theatre-blue text-white px-4 md:px-6 lg:px-8 py-2 md:py-3 rounded-md font-['Rubik'] font-semibold text-base md:text-lg lg:text-xl hover:bg-theatre-blue/90 transition-all shadow-[4px_4px_0_#F30278]">
-            Book Now
-          </button>
+
+        {/* Middle White Section - Logo and Navigation */}
+        <div className="bg-white py-3 md:py-4">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center gap-9">
+              {/* Left: Logo Space (already positioned above) */}
+              <div style={{ width: "281px", flexShrink: 0 }}></div>
+
+              {/* Navigation Links - Moved to Left */}
+              <nav className="hidden lg:flex items-center gap-7 xl:gap-9 text-[18px] md:text-[15px] font-medium flex-nowrap">
+                <Link
+                  to="/"
+                  className="text-black hover:text-theatre-pink transition-colors font-bold whitespace-nowrap"
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/about"
+                  className="text-black hover:text-theatre-pink transition-colors whitespace-nowrap"
+                >
+                  About Us
+                </Link>
+                <Link
+                  to="/addons"
+                  className="text-black hover:text-theatre-pink transition-colors whitespace-nowrap"
+                >
+                  Add-Ons
+                </Link>
+                <Link
+                  to="/bookings"
+                  className="text-black hover:text-theatre-pink transition-colors whitespace-nowrap"
+                >
+                  My Bookings
+                </Link>
+                <Link
+                  to="/gallery"
+                  className="text-black hover:text-theatre-pink transition-colors whitespace-nowrap"
+                >
+                  Gallery
+                </Link>
+                <Link
+                  to="/contact"
+                  className="text-black hover:text-theatre-pink transition-colors whitespace-nowrap"
+                >
+                  Contact Us
+                </Link>
+                <Link
+                  to="/refund"
+                  className="text-black hover:text-theatre-pink transition-colors whitespace-nowrap"
+                >
+                  Refund Policy
+                </Link>
+                <Link
+                  to="/blogs"
+                  className="text-black hover:text-theatre-pink transition-colors whitespace-nowrap"
+                >
+                  Blogs
+                </Link>
+              </nav>
+
+              {/* Book Now Button - Right Side */}
+              <div className="flex-1 flex justify-end">
+                <button
+                  className="bg-theatre-blue text-white px-4 md:px-6 lg:px-8 py-2 md:py-3 rounded-md font-['Rubik'] font-semibold text-sm md:text-base lg:text-lg hover:bg-theatre-blue/90 transition-all shadow-[3px_3px_0_#F30278] whitespace-nowrap"
+                  style={{ width: "200px", height: "50px" }}
+                >
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -107,129 +231,169 @@ export default function Layout({ children }: LayoutProps) {
       <main>{children}</main>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-b from-theatre-blue to-theatre-blue-dark text-white py-12 md:py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12">
-            <div>
+      <footer className="text-white">
+        {/* Contact bar */}
+        <div className="relative bg-theatre-pink overflow-hidden">
+          <div
+            className="absolute left-30 top-0 h-full w-72
+             bg-white hidden md:block"
+            style={{ clipPath: "polygon(0 0, 100% 0%,80% 100%, 0% 100%)" }}
+          />
+          <div className="container mx-auto px-4 py-6 relative z-10 flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-12">
+            <div
+              className="flex items-center gap-3 lg:pr-10"
+              style={{ width: "290px" }}
+            >
               <img
-                src="https://api.builder.io/api/v1/image/assets/TEMP/f5f1799eda94419c9fb51346a703679b6dcbef58?width=272"
+              
+                src="/asset 3.png"
                 alt="The Theatre Thrills"
-                className="h-24 md:h-32 w-auto mb-4 md:mb-6"
+                className="h-28 w-auto "
               />
-              <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">
-                The Theatre Thrills
-              </h3>
-              <p className="text-base md:text-lg leading-relaxed">
-                At The Theatre Thrills, we provide private theatre spaces for a
-                personalized entertainment experience. Whether you're hosting a
-                movie time, birthday, or party, we make it unforgettable with
-                our state-of-the-art theatres and event customization.
-              </p>
             </div>
-            <div>
-              <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
-                Quick Links
-              </h3>
-              <ul className="space-y-3 md:space-y-4">
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/about"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/addons"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    Add-Ons
-                  </Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/bookings"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    My Bookings
-                  </Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/gallery"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    Gallery
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
-                Legal
-              </h3>
-              <ul className="space-y-3 md:space-y-4">
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/refund"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    Refund Policy
-                  </Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/terms"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    Terms & Condition
-                  </Link>
-                </li>
-                <li className="flex items-center gap-2">
-                  <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  <Link
-                    to="/privacy"
-                    className="text-base md:text-lg hover:text-theatre-yellow transition-colors"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
-                Get Started
-              </h3>
-              <p className="text-base md:text-lg mb-4 md:mb-6">
-                Let's make your event the best!
-              </p>
-              <button className="bg-theatre-pink text-white px-6 md:px-8 py-2 md:py-3 rounded-md font-['Rubik'] font-semibold text-base md:text-lg hover:bg-theatre-pink/90 transition-all shadow-[4px_4px_0_rgba(255,204,229,1)] w-full md:w-auto">
-                Book Now
-              </button>
+            <div className="flex flex-wrap justify-center lg:justify-between gap-6 text-sm md:text-base font-semibold flex-1">
+              <div className="flex items-center gap-3">
+                <div className="bg-white text-theatre-pink rounded-full w-10 h-10 flex items-center justify-center">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <span>info@thetheatrethrills.in</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="bg-white text-theatre-pink rounded-full w-10 h-10 flex items-center justify-center">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <span>+91 8363802949</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="bg-white text-theatre-pink rounded-full w-10 h-10 flex items-center justify-center">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <span className="max-w-xs">
+                  3rd Floor, Sai Sadan Enclave,
+                  <br />
+                  Near Jyothi Theatre, Lingampally, Hyderabad Telangana - 502032
+                </span>
+              </div>
             </div>
           </div>
         </div>
-        <div className="bg-theatre-pink py-4 md:py-6">
-          <div className="container mx-auto px-4 text-center">
-            <p className="text-base md:text-xl font-semibold">
-              © Copyright 2024 The Theatre Thrills. All Rights Reserved.
-            </p>
+
+        {/* Main footer */}
+        <div className="bg-gradient-to-b from-[#0d3fa6] via-[#0b2e78] to-[#071646] pt-12 pb-10">
+          <div className="container mx-auto px-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm md:text-base">
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold">The Theatre Thrills</h3>
+                <p className="leading-relaxed text-white/80">
+                  We provide private theatre spaces for an unforgettable
+                  entertainment experience. Whether it's a movie time, birthday,
+                  or party, we make it extraordinary.
+                </p>
+                <div className="flex gap-3 pt-2">
+                  <a
+                    href="https://instagram.com/thetheatrethrills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 transition"
+                  >
+                    <img
+                      src="/asset 0.png"
+                      alt="Instagram"
+                      className="w-4 h-4"
+                    />
+                  </a>
+                  <a
+                    href="https://facebook.com/thetheatrethrills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 transition"
+                  >
+                    <img
+                      src="/asset 1.png"
+                      alt="Facebook"
+                      className="w-4 h-4"
+                    />
+                  </a>
+                  <a
+                    href="https://youtube.com/@thetheatrethrills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white/10 w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 transition"
+                  >
+                    <img src="/asset 2.png" alt="YouTube" className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold mb-4">Quick Links</h3>
+                <ul className="space-y-3 text-white/85">
+                  {[
+                    { label: "Home", href: "/" },
+                    { label: "About Us", href: "/about" },
+                    { label: "My Bookings", href: "/bookings" },
+                    { label: "Add-Ons", href: "/addons" },
+                    { label: "Contact Us", href: "/contact" },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        to={item.href}
+                        className="hover:text-theatre-yellow transition-colors flex items-center gap-2"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-white inline-block" />
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold mb-4">Legal</h3>
+                <ul className="space-y-3 text-white/85">
+                  {[
+                    { label: "Refund Policy", href: "/refund" },
+                    { label: "Terms & Conditions", href: "/terms" },
+                    { label: "Privacy Policy", href: "/privacy" },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        to={item.href}
+                        className="hover:text-theatre-yellow transition-colors flex items-center gap-2"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-white inline-block" />
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold mb-4">Get Started</h3>
+                <p className="text-white/80 mb-5">
+                  Let’s make your event the best!
+                </p>
+                <button className="bg-theatre-pink text-white px-6 py-3 rounded-lg font-semibold shadow-[0_8px_20px_rgba(243,2,120,0.35)] hover:translate-y-[-2px] transition">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="bg-theatre-pink py-4">
+          <div className="container mx-auto px-4 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-3 text-sm font-medium">
+            <p>© Copyright 2024 The Theatre Thrills. All rights reserved.</p>
+            <a
+              href="https://www.angadiworldtech.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-white/80"
+            >
+              Developed by Angadi World Technologies Pvt Ltd
+            </a>
           </div>
         </div>
       </footer>
